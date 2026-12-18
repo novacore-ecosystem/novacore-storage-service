@@ -7,3 +7,4 @@ global using NovaCore.Storage.Domain.Enums;
 
 global using NovaCore.Storage.Domain.ValueObjects;
 global using NovaCore.Storage.Domain.Entities.Resources;
+global using NovaCore.Storage.Domain.Entities.Storage;
