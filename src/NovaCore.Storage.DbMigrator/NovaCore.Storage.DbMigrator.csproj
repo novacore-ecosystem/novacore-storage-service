@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NovaCore.Storage.Persistence\NovaCore.Storage.Persistence.csproj" />
+    <ProjectReference Include="..\NovaCore.Storage.Infrastructure\NovaCore.Storage.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Migration" />
+  </ItemGroup>
+
+</Project>
+
