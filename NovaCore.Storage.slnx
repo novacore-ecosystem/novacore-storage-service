@@ -4,5 +4,6 @@
     <Project Path="src/NovaCore.Storage.Application/NovaCore.Storage.Application.csproj" />
     <Project Path="src/NovaCore.Storage.Persistence/NovaCore.Storage.Persistence.csproj" />
     <Project Path="src/NovaCore.Storage.Infrastructure/NovaCore.Storage.Infrastructure.csproj" />
+    <Project Path="src/NovaCore.Storage.API/NovaCore.Storage.API.csproj" />
   </Folder>
 </Solution>
