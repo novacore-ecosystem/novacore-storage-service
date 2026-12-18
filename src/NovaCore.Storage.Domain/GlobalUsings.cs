@@ -5,3 +5,4 @@ global using NovaCore.BuildingBlock.Domain.ValueObjects;
 global using NovaCore.Storage.Domain.Common;
 global using NovaCore.Storage.Domain.Enums;
 
+global using NovaCore.Storage.Domain.ValueObjects;
