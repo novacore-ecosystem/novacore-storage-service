@@ -7,3 +7,4 @@ global using NovaCore.Storage.Domain.ValueObjects;
 global using Shouldly;
 global using Xunit;
 
+global using NovaCore.Storage.Domain.Entities.Folders;
