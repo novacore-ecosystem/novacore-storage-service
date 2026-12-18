@@ -1,5 +1,6 @@
 ﻿<Solution>
   <Folder Name="/src/">
     <Project Path="src/NovaCore.Storage.Domain/NovaCore.Storage.Domain.csproj" />
+    <Project Path="src/NovaCore.Storage.Application/NovaCore.Storage.Application.csproj" />
   </Folder>
 </Solution>
