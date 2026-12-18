@@ -2,3 +2,5 @@
 global using NovaCore.BuildingBlock.Domain.Exceptions;
 global using NovaCore.BuildingBlock.Domain.ValueObjects;
 
+global using NovaCore.Storage.Domain.Common;
+
