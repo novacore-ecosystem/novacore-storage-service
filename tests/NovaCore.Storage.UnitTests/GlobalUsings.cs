@@ -8,3 +8,4 @@ global using Shouldly;
 global using Xunit;
 
 global using NovaCore.Storage.Domain.Entities.Folders;
+global using NovaCore.Storage.Domain.Entities.Library;
