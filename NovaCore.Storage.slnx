@@ -2,5 +2,6 @@
   <Folder Name="/src/">
     <Project Path="src/NovaCore.Storage.Domain/NovaCore.Storage.Domain.csproj" />
     <Project Path="src/NovaCore.Storage.Application/NovaCore.Storage.Application.csproj" />
+    <Project Path="src/NovaCore.Storage.Persistence/NovaCore.Storage.Persistence.csproj" />
   </Folder>
 </Solution>
