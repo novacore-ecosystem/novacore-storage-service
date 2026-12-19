@@ -34,7 +34,7 @@ public class UploadResourceHandlerTests
         _caller.UserId.Returns(_userId);
         _storage.Provider.Returns(StorageProvider.MinIo);
         _storage
-            .PutAsync(default!, default!, default!, default!, default)
+            .PutAsync(default!, default!, default!, default, default!, default)
             .ReturnsForAnyArgs(new StoredObjectInfo(100, "sum", null));
         _quota
             .TryReserveAsync(default, default, default, default!, default)
@@ -97,7 +97,7 @@ public class UploadResourceHandlerTests
 
         await Should.ThrowAsync<BadRequestException>(() => Handler().Handle(Command(), default));
 
-        await _storage.DidNotReceiveWithAnyArgs().PutAsync(default!, default!, default!, default!, default);
+        await _storage.DidNotReceiveWithAnyArgs().PutAsync(default!, default!, default!, default, default!, default);
     }
 
     [Fact]

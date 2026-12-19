@@ -19,12 +19,14 @@ public interface IObjectStorage
     /// <param name="bucket">Bucket name</param>
     /// <param name="key">Object key</param>
     /// <param name="content">Content stream</param>
+    /// <param name="size">Bytes to read from the stream</param>
     /// <param name="contentType">Media type</param>
     /// <returns>What the provider stored</returns>
     Task<StoredObjectInfo> PutAsync(
         string bucket,
         string key,
         Stream content,
+        long size,
         string contentType,
         CancellationToken ct = default);
 

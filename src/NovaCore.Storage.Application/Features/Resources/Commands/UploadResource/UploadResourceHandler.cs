@@ -78,6 +78,7 @@ public sealed class UploadResourceHandler(
                 bucket,
                 originalKey,
                 source,
+                buffered?.Length ?? request.Size,
                 mimeType.Value,
                 ct);
             stored.Add((bucket, originalKey));
@@ -183,6 +184,7 @@ public sealed class UploadResourceHandler(
                 bucket,
                 key,
                 content,
+                variant.Content.Length,
                 variant.ContentType,
                 ct);
             stored.Add((bucket, key));
