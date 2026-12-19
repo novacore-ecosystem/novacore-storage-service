@@ -1,0 +1,12 @@
+﻿global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using NovaCore.BuildingBlock.Persistence;
+global using NovaCore.BuildingBlock.Persistence.Ef.Configurations;
+global using NovaCore.BuildingBlock.Persistence.Repository;
+global using NovaCore.Storage.Domain.Entities.Folders;
+global using NovaCore.Storage.Domain.Entities.Library;
+global using NovaCore.Storage.Domain.Entities.Resources;
+global using NovaCore.Storage.Domain.Entities.Storage;
+global using NovaCore.Storage.Domain.Entities.Usage;
+global using NovaCore.Storage.Domain.ValueObjects;
+global using NovaCore.Storage.Persistence.Engine;
