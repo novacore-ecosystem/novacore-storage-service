@@ -5,6 +5,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Update="appsettings*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\NovaCore.Storage.Persistence\NovaCore.Storage.Persistence.csproj" />
     <ProjectReference Include="..\NovaCore.Storage.Infrastructure\NovaCore.Storage.Infrastructure.csproj" />
   </ItemGroup>
