@@ -10,7 +10,7 @@ using NovaCore.Storage.Application.Abstractions.Storage;
 using NovaCore.Storage.Application.Configuration;
 using NovaCore.Storage.Application.Features.Resources.Commands.UploadResource;
 using NovaCore.Storage.Application.Features.Usage.DTOs;
-using NovaCore.Storage.Domain.Entities.Usage;
+using NovaCore.Storage.Domain.Usage;
 
 namespace NovaCore.Storage.UnitTests.Application.Resources;
 

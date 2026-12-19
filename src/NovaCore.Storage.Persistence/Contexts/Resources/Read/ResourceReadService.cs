@@ -1,7 +1,8 @@
 ﻿using NovaCore.BuildingBlock.Application.Abstractions.Common;
 using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
 using NovaCore.Storage.Application.Features.Resources.DTOs;
-using NovaCore.Storage.Domain.Enums;
+using NovaCore.Storage.Domain.Resources.Enums;
+using NovaCore.Storage.Domain.Storage.Enums;
 
 namespace NovaCore.Storage.Persistence.Contexts.Resources.Read;
 

@@ -1,5 +1,5 @@
 ﻿using NovaCore.Storage.Application.Features.Usage.Queries.CheckQuota;
-using NovaCore.Storage.Domain.Entities.Usage;
+using NovaCore.Storage.Domain.Usage;
 
 namespace NovaCore.Storage.API.Endpoints.Usage;
 

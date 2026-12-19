@@ -6,7 +6,7 @@ using Amazon.S3.Model;
 using Microsoft.Extensions.Options;
 
 using NovaCore.Storage.Application.Abstractions.Storage;
-using NovaCore.Storage.Domain.Enums;
+using NovaCore.Storage.Domain.Storage.Enums;
 
 using ByteRange = NovaCore.Storage.Application.Abstractions.Storage.ByteRange;
 

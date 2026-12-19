@@ -4,7 +4,7 @@ using MongoDB.Driver;
 using NovaCore.Storage.Application.Abstractions.Messaging;
 using NovaCore.Storage.Application.Abstractions.Usage;
 using NovaCore.Storage.Application.Features.Usage.DTOs;
-using NovaCore.Storage.Domain.Enums;
+using NovaCore.Storage.Domain.Resources.Enums;
 
 namespace NovaCore.Storage.Infrastructure.ReadModels;
 

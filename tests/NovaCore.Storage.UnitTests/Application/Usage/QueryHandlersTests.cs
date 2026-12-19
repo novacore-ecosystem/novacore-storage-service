@@ -5,7 +5,7 @@ using NovaCore.Storage.Application.Abstractions.Storage;
 using NovaCore.Storage.Application.Features.Resources.DTOs;
 using NovaCore.Storage.Application.Features.Resources.Queries.GetSignedUrl;
 using NovaCore.Storage.Application.Features.Usage.Queries.CheckQuota;
-using NovaCore.Storage.Domain.Entities.Usage;
+using NovaCore.Storage.Domain.Usage;
 
 namespace NovaCore.Storage.UnitTests.Application.Usage;
 

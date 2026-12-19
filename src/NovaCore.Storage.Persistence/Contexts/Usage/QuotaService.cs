@@ -4,7 +4,8 @@ using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.Storage.Application.Abstractions.Persistence.Usage;
 using NovaCore.Storage.Application.Configuration;
 using NovaCore.Storage.Application.Features.Usage.DTOs;
-using NovaCore.Storage.Domain.Enums;
+using NovaCore.Storage.Domain.Storage.Enums;
+using NovaCore.Storage.Domain.Usage.Enums;
 
 namespace NovaCore.Storage.Persistence.Contexts.Usage;
 

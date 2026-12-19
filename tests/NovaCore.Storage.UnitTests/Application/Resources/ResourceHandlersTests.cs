@@ -12,10 +12,10 @@ using NovaCore.Storage.Application.Features.Resources.Commands.CloneResource;
 using NovaCore.Storage.Application.Features.Resources.Commands.DeleteResource;
 using NovaCore.Storage.Application.Features.Resources.Commands.RenameResource;
 using NovaCore.Storage.Application.Features.Usage.DTOs;
-using NovaCore.Storage.Domain.Entities.Usage;
+using NovaCore.Storage.Domain.Usage;
 using NovaCore.Storage.UnitTests.Domain.Resources;
 
-using Resource = NovaCore.Storage.Domain.Entities.Resources.Resource;
+using Resource = NovaCore.Storage.Domain.Resources.Resource;
 
 namespace NovaCore.Storage.UnitTests.Application.Resources;
 
