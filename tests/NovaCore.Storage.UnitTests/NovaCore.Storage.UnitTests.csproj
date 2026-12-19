@@ -7,6 +7,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\NovaCore.Storage.Application\NovaCore.Storage.Application.csproj" />
     <ProjectReference Include="..\..\src\NovaCore.Storage.Domain\NovaCore.Storage.Domain.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Storage.Infrastructure\NovaCore.Storage.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
