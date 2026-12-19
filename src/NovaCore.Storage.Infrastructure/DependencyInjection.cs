@@ -10,6 +10,7 @@ using NovaCore.Storage.Infrastructure.BackgroundJobs;
 using NovaCore.Storage.Infrastructure.ImageProcessing;
 using NovaCore.Storage.Infrastructure.ReadModels;
 using NovaCore.Storage.Infrastructure.StorageProviders.MinIO;
+using NovaCore.Storage.Infrastructure.Tenancy;
 
 namespace NovaCore.Storage.Infrastructure;
 
@@ -27,6 +28,7 @@ public static class DependencyInjection
     {
         services
             .AddAppLogger()
+            .AddTenancy(configuration)
             .AddObjectStorage(configuration)
             .AddImageProcessing()
             .AddUsageReadModel(configuration);
