@@ -36,6 +36,8 @@ public sealed class StorageQuotaConfiguration : AggregateRoot<Guid>, IAuditable
         Guard.NotEmptyWhenSet(appId, "App id");
         Guard.Positive(quotaBytes, "Quota");
         Guard.Positive(maxFileSizeBytes, "Max file size");
+        if (maxFileSizeBytes > quotaBytes)
+            throw ExceptionFactory.InvalidRange("Maximum file size cannot exceed the quota.");
 
         return new StorageQuotaConfiguration
         {
@@ -58,6 +60,8 @@ public sealed class StorageQuotaConfiguration : AggregateRoot<Guid>, IAuditable
     {
         Guard.Positive(quotaBytes, "Quota");
         Guard.Positive(maxFileSizeBytes, "Max file size");
+        if (maxFileSizeBytes > quotaBytes)
+            throw ExceptionFactory.InvalidRange("Maximum file size cannot exceed the quota.");
 
         QuotaBytes = quotaBytes;
         MaxFileSizeBytes = maxFileSizeBytes;
