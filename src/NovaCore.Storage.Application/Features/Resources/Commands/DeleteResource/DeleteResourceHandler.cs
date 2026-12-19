@@ -1,4 +1,6 @@
-﻿using NovaCore.Storage.Application.Abstractions.Messaging;
+﻿using Microsoft.Extensions.Logging;
+
+using NovaCore.Storage.Application.Abstractions.Messaging;
 using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
 using NovaCore.Storage.Application.Abstractions.Security;
 using NovaCore.Storage.Application.Abstractions.Storage;
@@ -10,7 +12,8 @@ public sealed class DeleteResourceHandler(
     IResourceWriteService resourceWriteService,
     IObjectStorage objectStorage,
     IUsageEventPublisher usagePublisher,
-    IUnitOfWork unitOfWork) : ICommandHandler<DeleteResourceCommand>
+    IUnitOfWork unitOfWork,
+    ILogger<DeleteResourceHandler> logger) : ICommandHandler<DeleteResourceCommand>
 {
     public async Task Handle(
         DeleteResourceCommand request,
@@ -55,8 +58,17 @@ public sealed class DeleteResourceHandler(
 
         await unitOfWork.SaveChangesAsync(ct);
 
-        // Provider cleanup
+        // Provider cleanup; the data is already gone, so a failure here only leaves an orphan for reconciliation
         foreach (var (bucket, key) in keys)
-            await objectStorage.DeleteAsync(bucket, key, ct);
+        {
+            try
+            {
+                await objectStorage.DeleteAsync(bucket, key, ct);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                logger.LogWarning(ex, "Provider object {Bucket}/{Key} was not deleted", bucket, key);
+            }
+        }
     }
 }

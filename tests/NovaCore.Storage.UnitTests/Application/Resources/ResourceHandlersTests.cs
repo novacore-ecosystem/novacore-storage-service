@@ -1,4 +1,6 @@
-﻿using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
+﻿using Microsoft.Extensions.Logging.Abstractions;
+
+using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
 using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.Storage.Application.Abstractions.Messaging;
 using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
@@ -60,7 +62,7 @@ public class ResourceHandlersTests
     [Fact]
     public async Task Delete_MarksLogicallyThenRemovesFromProvider()
     {
-        var handler = new DeleteResourceHandler(_caller, _write, _storage, _usage, _unitOfWork);
+        var handler = new DeleteResourceHandler(_caller, _write, _storage, _usage, _unitOfWork, NullLogger<DeleteResourceHandler>.Instance);
 
         await handler.Handle(new DeleteResourceCommand(_resource.Id), default);
 
@@ -75,9 +77,23 @@ public class ResourceHandlersTests
     [Fact]
     public async Task Delete_ThrowsNotFoundForUnknownResource()
     {
-        var handler = new DeleteResourceHandler(_caller, _write, _storage, _usage, _unitOfWork);
+        var handler = new DeleteResourceHandler(_caller, _write, _storage, _usage, _unitOfWork, NullLogger<DeleteResourceHandler>.Instance);
 
         await Should.ThrowAsync<NotFoundException>(() => handler.Handle(new DeleteResourceCommand(Guid.NewGuid()), default));
+    }
+
+    [Fact]
+    public async Task Delete_SucceedsEvenWhenProviderCleanupFails()
+    {
+        _storage
+            .DeleteAsync(default!, default!, default)
+            .ReturnsForAnyArgs(Task.FromException(new InvalidOperationException("provider down")));
+        var handler = new DeleteResourceHandler(_caller, _write, _storage, _usage, _unitOfWork, NullLogger<DeleteResourceHandler>.Instance);
+
+        await handler.Handle(new DeleteResourceCommand(_resource.Id), default);
+
+        _resource.IsDeleted.ShouldBeTrue();
+        await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
     }
 
     [Fact]
