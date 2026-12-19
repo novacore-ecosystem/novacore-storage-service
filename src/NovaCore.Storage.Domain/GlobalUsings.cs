@@ -1,8 +1,8 @@
-﻿global using NovaCore.BuildingBlock.Domain.Abstractions;
+﻿global using NovaCore.BuildingBlock.Domain;
+global using NovaCore.BuildingBlock.Domain.Abstractions;
 global using NovaCore.BuildingBlock.Domain.Exceptions;
 global using NovaCore.BuildingBlock.Domain.ValueObjects;
 
-global using NovaCore.Storage.Domain.Common;
 global using NovaCore.Storage.Domain.Resources;
 global using NovaCore.Storage.Domain.Resources.Enums;
 global using NovaCore.Storage.Domain.Resources.ValueObjects;
