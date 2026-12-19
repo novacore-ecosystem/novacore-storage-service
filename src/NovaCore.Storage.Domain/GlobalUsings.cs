@@ -10,3 +10,4 @@ global using NovaCore.Storage.Domain.Entities.Resources;
 global using NovaCore.Storage.Domain.Entities.Storage;
 global using NovaCore.Storage.Domain.Entities.Folders;
 global using NovaCore.Storage.Domain.Entities.Library;
+global using NovaCore.Storage.Domain.Entities.Usage;
