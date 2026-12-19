@@ -5,11 +5,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" />
     <PackageReference Include="NovaCore.BuildingBlock.Infrastructure" />
     <PackageReference Include="NovaCore.BuildingBlock.Messaging.Outbox" />
     <PackageReference Include="NovaCore.BuildingBlock.Messaging.Mongo" />
     <PackageReference Include="NovaCore.BuildingBlock.Caching.Redis" />
     <PackageReference Include="MongoDB.Driver" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
   </ItemGroup>
 
 </Project>
