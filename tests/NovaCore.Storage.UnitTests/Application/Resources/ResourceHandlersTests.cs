@@ -1,11 +1,12 @@
 ﻿using Microsoft.Extensions.Logging.Abstractions;
 
 using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
+using NovaCore.BuildingBlock.Application.Abstractions.Services;
+using NovaCore.BuildingBlock.MultiTenancy.Context;
 using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.Storage.Application.Abstractions.Messaging;
 using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
 using NovaCore.Storage.Application.Abstractions.Persistence.Usage;
-using NovaCore.Storage.Application.Abstractions.Security;
 using NovaCore.Storage.Application.Abstractions.Storage;
 using NovaCore.Storage.Application.Common.Permissions;
 using NovaCore.Storage.Application.Features.Resources.Commands.CloneResource;
@@ -21,7 +22,8 @@ namespace NovaCore.Storage.UnitTests.Application.Resources;
 
 public class ResourceHandlersTests
 {
-    private readonly ICallerContext _caller = Substitute.For<ICallerContext>();
+    private readonly ICurrentTenant _tenant = Substitute.For<ICurrentTenant>();
+    private readonly ICurrentUserService _user = Substitute.For<ICurrentUserService>();
     private readonly IResourceWriteService _write = Substitute.For<IResourceWriteService>();
     private readonly IQuotaService _quota = Substitute.For<IQuotaService>();
     private readonly IObjectStorage _storage = Substitute.For<IObjectStorage>();
@@ -33,8 +35,8 @@ public class ResourceHandlersTests
 
     public ResourceHandlersTests()
     {
-        _caller.TenantId.Returns(_resource.TenantId);
-        _caller.UserId.Returns(Guid.NewGuid());
+        _tenant.Id.Returns(_resource.TenantId);
+        _user.GetUserId().Returns(Guid.NewGuid());
         _storage.Provider.Returns(StorageProvider.MinIo);
         _original = Stored(null, 100);
         _thumb = Stored("thumbnail", 10);
@@ -62,7 +64,7 @@ public class ResourceHandlersTests
     [Fact]
     public async Task Delete_MarksLogicallyThenRemovesFromProvider()
     {
-        var handler = new DeleteResourceHandler(_caller, _write, _storage, _usage, _unitOfWork, NullLogger<DeleteResourceHandler>.Instance);
+        var handler = new DeleteResourceHandler(_tenant, _user, _write, _storage, _usage, _unitOfWork, NullLogger<DeleteResourceHandler>.Instance);
 
         await handler.Handle(new DeleteResourceCommand(_resource.Id), default);
 
@@ -77,7 +79,7 @@ public class ResourceHandlersTests
     [Fact]
     public async Task Delete_ThrowsNotFoundForUnknownResource()
     {
-        var handler = new DeleteResourceHandler(_caller, _write, _storage, _usage, _unitOfWork, NullLogger<DeleteResourceHandler>.Instance);
+        var handler = new DeleteResourceHandler(_tenant, _user, _write, _storage, _usage, _unitOfWork, NullLogger<DeleteResourceHandler>.Instance);
 
         await Should.ThrowAsync<NotFoundException>(() => handler.Handle(new DeleteResourceCommand(Guid.NewGuid()), default));
     }
@@ -88,7 +90,7 @@ public class ResourceHandlersTests
         _storage
             .DeleteAsync(default!, default!, default)
             .ReturnsForAnyArgs(Task.FromException(new InvalidOperationException("provider down")));
-        var handler = new DeleteResourceHandler(_caller, _write, _storage, _usage, _unitOfWork, NullLogger<DeleteResourceHandler>.Instance);
+        var handler = new DeleteResourceHandler(_tenant, _user, _write, _storage, _usage, _unitOfWork, NullLogger<DeleteResourceHandler>.Instance);
 
         await handler.Handle(new DeleteResourceCommand(_resource.Id), default);
 
@@ -99,7 +101,7 @@ public class ResourceHandlersTests
     [Fact]
     public async Task Rename_ChangesNameAndSaves()
     {
-        var handler = new RenameResourceHandler(_caller, _write, _unitOfWork);
+        var handler = new RenameResourceHandler(_tenant, _write, _unitOfWork);
 
         await handler.Handle(new RenameResourceCommand(_resource.Id, "new.pdf"), default);
 
@@ -118,7 +120,7 @@ public class ResourceHandlersTests
             .CopyAsync(default!, default!, default!, default!, default)
             .ReturnsForAnyArgs(new StoredObjectInfo(100, null, null));
 
-        return new CloneResourceHandler(_caller, _write, _quota, _storage, _usage, _unitOfWork);
+        return new CloneResourceHandler(_tenant, _user, _write, _quota, _storage, _usage, _unitOfWork);
     }
 
     [Fact]
@@ -144,7 +146,7 @@ public class ResourceHandlersTests
     [Fact]
     public async Task Clone_AcrossTenantsWorksWithGrant()
     {
-        _caller.HasPermission(StoragePermissions.CrossTenant).Returns(true);
+        _user.GetPermissions().Returns(new HashSet<string> { StoragePermissions.CrossTenant });
         var targetTenantId = Guid.NewGuid();
         var command = new CloneResourceCommand(_resource.Id, targetTenantId, null, Guid.NewGuid(), OwnerType.User);
 

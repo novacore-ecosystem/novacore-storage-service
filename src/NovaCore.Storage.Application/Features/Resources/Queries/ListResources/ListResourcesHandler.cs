@@ -1,11 +1,12 @@
-﻿using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
-using NovaCore.Storage.Application.Abstractions.Security;
+﻿using NovaCore.BuildingBlock.MultiTenancy.Context;
+using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
+using NovaCore.Storage.Application.Common;
 using NovaCore.Storage.Application.Features.Resources.DTOs;
 
 namespace NovaCore.Storage.Application.Features.Resources.Queries.ListResources;
 
 public sealed class ListResourcesHandler(
-    ICallerContext caller,
+    ICurrentTenant currentTenant,
     IResourceReadService resourceReadService) : IQueryHandler<ListResourcesQuery, PaginatedResult<ResourceDto>>
 {
     public async Task<PaginatedResult<ResourceDto>> Handle(
@@ -13,7 +14,7 @@ public sealed class ListResourcesHandler(
         CancellationToken ct = default)
     {
         var page = await resourceReadService.SearchAsync(
-            caller.TenantId,
+            currentTenant.GetRequiredId(),
             request.AppId,
             request.OwnerId,
             request.Type,

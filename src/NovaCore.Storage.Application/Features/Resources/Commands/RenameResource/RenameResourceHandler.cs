@@ -1,10 +1,11 @@
-﻿using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
-using NovaCore.Storage.Application.Abstractions.Security;
+﻿using NovaCore.BuildingBlock.MultiTenancy.Context;
+using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
+using NovaCore.Storage.Application.Common;
 
 namespace NovaCore.Storage.Application.Features.Resources.Commands.RenameResource;
 
 public sealed class RenameResourceHandler(
-    ICallerContext caller,
+    ICurrentTenant currentTenant,
     IResourceWriteService resourceWriteService,
     IUnitOfWork unitOfWork) : ICommandHandler<RenameResourceCommand>
 {
@@ -13,7 +14,7 @@ public sealed class RenameResourceHandler(
         CancellationToken ct = default)
     {
         var resource = await resourceWriteService.FindAsync(
-            caller.TenantId,
+            currentTenant.GetRequiredId(),
             request.ResourceId,
             ct)
             ?? throw new NotFoundException(nameof(Resource), request.ResourceId);

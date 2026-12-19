@@ -1,10 +1,11 @@
-﻿using NovaCore.Storage.Application.Abstractions.Persistence.Usage;
-using NovaCore.Storage.Application.Abstractions.Security;
+﻿using NovaCore.BuildingBlock.MultiTenancy.Context;
+using NovaCore.Storage.Application.Abstractions.Persistence.Usage;
+using NovaCore.Storage.Application.Common;
 
 namespace NovaCore.Storage.Application.Features.Usage.Queries.CheckQuota;
 
 public sealed class CheckQuotaHandler(
-    ICallerContext caller,
+    ICurrentTenant currentTenant,
     IQuotaService quotaService) : IQueryHandler<CheckQuotaQuery, QuotaEvaluation>
 {
     public async Task<QuotaEvaluation> Handle(
@@ -16,7 +17,7 @@ public sealed class CheckQuotaHandler(
             .ToArray();
 
         var evaluation = await quotaService.CheckAsync(
-            caller.TenantId,
+            currentTenant.GetRequiredId(),
             request.AppId,
             sizes,
             ct);

@@ -1,11 +1,12 @@
-﻿using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
-using NovaCore.Storage.Application.Abstractions.Security;
+﻿using NovaCore.BuildingBlock.MultiTenancy.Context;
+using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
+using NovaCore.Storage.Application.Common;
 using NovaCore.Storage.Application.Features.Resources.DTOs;
 
 namespace NovaCore.Storage.Application.Features.Resources.Queries.GetResource;
 
 public sealed class GetResourceHandler(
-    ICallerContext caller,
+    ICurrentTenant currentTenant,
     IResourceReadService resourceReadService) : IQueryHandler<GetResourceQuery, ResourceDto>
 {
     public async Task<ResourceDto> Handle(
@@ -13,7 +14,7 @@ public sealed class GetResourceHandler(
         CancellationToken ct = default)
     {
         var resource = await resourceReadService.GetAsync(
-            caller.TenantId,
+            currentTenant.GetRequiredId(),
             request.ResourceId,
             ct)
             ?? throw new NotFoundException(nameof(Resource), request.ResourceId);

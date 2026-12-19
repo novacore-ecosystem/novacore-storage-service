@@ -1,11 +1,12 @@
 ﻿using Microsoft.Extensions.Options;
 
 using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
+using NovaCore.BuildingBlock.Application.Abstractions.Services;
+using NovaCore.BuildingBlock.MultiTenancy.Context;
 using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.Storage.Application.Abstractions.Messaging;
 using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
 using NovaCore.Storage.Application.Abstractions.Persistence.Usage;
-using NovaCore.Storage.Application.Abstractions.Security;
 using NovaCore.Storage.Application.Abstractions.Storage;
 using NovaCore.Storage.Application.Configuration;
 using NovaCore.Storage.Application.Features.Resources.Commands.UploadResource;
@@ -16,7 +17,8 @@ namespace NovaCore.Storage.UnitTests.Application.Resources;
 
 public class UploadResourceHandlerTests
 {
-    private readonly ICallerContext _caller = Substitute.For<ICallerContext>();
+    private readonly ICurrentTenant _tenant = Substitute.For<ICurrentTenant>();
+    private readonly ICurrentUserService _user = Substitute.For<ICurrentUserService>();
     private readonly IQuotaService _quota = Substitute.For<IQuotaService>();
     private readonly IResourceWriteService _write = Substitute.For<IResourceWriteService>();
     private readonly IObjectStorage _storage = Substitute.For<IObjectStorage>();
@@ -30,8 +32,8 @@ public class UploadResourceHandlerTests
 
     public UploadResourceHandlerTests()
     {
-        _caller.TenantId.Returns(_tenantId);
-        _caller.UserId.Returns(_userId);
+        _tenant.Id.Returns(_tenantId);
+        _user.GetUserId().Returns(_userId);
         _storage.Provider.Returns(StorageProvider.MinIo);
         _storage
             .PutAsync(default!, default!, default!, default, default!, default)
@@ -42,7 +44,8 @@ public class UploadResourceHandlerTests
     }
 
     private UploadResourceHandler Handler() => new(
-        _caller,
+        _tenant,
+        _user,
         _quota,
         _write,
         _storage,
@@ -125,7 +128,7 @@ public class UploadResourceHandlerTests
     [Fact]
     public async Task Handle_RequiresOwnerForServiceCaller()
     {
-        _caller.UserId.Returns((Guid?)null);
+        _user.GetUserId().Returns((Guid?)null);
 
         await Should.ThrowAsync<BadRequestException>(() => Handler().Handle(Command(), default));
     }

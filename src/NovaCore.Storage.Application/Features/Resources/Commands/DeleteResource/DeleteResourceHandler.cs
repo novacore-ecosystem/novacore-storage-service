@@ -1,14 +1,16 @@
 ﻿using Microsoft.Extensions.Logging;
 
+using NovaCore.BuildingBlock.MultiTenancy.Context;
 using NovaCore.Storage.Application.Abstractions.Messaging;
 using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
-using NovaCore.Storage.Application.Abstractions.Security;
 using NovaCore.Storage.Application.Abstractions.Storage;
+using NovaCore.Storage.Application.Common;
 
 namespace NovaCore.Storage.Application.Features.Resources.Commands.DeleteResource;
 
 public sealed class DeleteResourceHandler(
-    ICallerContext caller,
+    ICurrentTenant currentTenant,
+    ICurrentUserService currentUser,
     IResourceWriteService resourceWriteService,
     IObjectStorage objectStorage,
     IUsageEventPublisher usagePublisher,
@@ -19,7 +21,7 @@ public sealed class DeleteResourceHandler(
         DeleteResourceCommand request,
         CancellationToken ct = default)
     {
-        var tenantId = caller.TenantId;
+        var tenantId = currentTenant.GetRequiredId();
         var resource = await resourceWriteService.FindAsync(
             tenantId,
             request.ResourceId,
@@ -49,7 +51,7 @@ public sealed class DeleteResourceHandler(
         var delta = new UsageDelta(
             tenantId,
             resource.AppId,
-            caller.UserId,
+            currentUser.GetUserId(),
             resource.Type,
             -originalBytes,
             -variantBytes,

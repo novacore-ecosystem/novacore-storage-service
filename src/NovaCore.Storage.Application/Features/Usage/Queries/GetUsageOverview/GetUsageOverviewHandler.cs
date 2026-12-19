@@ -1,11 +1,12 @@
-﻿using NovaCore.Storage.Application.Abstractions.Security;
+﻿using NovaCore.BuildingBlock.MultiTenancy.Context;
 using NovaCore.Storage.Application.Abstractions.Usage;
+using NovaCore.Storage.Application.Common;
 using NovaCore.Storage.Application.Features.Usage.DTOs;
 
 namespace NovaCore.Storage.Application.Features.Usage.Queries.GetUsageOverview;
 
 public sealed class GetUsageOverviewHandler(
-    ICallerContext caller,
+    ICurrentTenant currentTenant,
     IUsageSummaryReadService summaryReadService) : IQueryHandler<GetUsageOverviewQuery, UsageOverviewDto>
 {
     public async Task<UsageOverviewDto> Handle(
@@ -13,7 +14,7 @@ public sealed class GetUsageOverviewHandler(
         CancellationToken ct = default)
     {
         var overview = await summaryReadService.GetAsync(
-            caller.TenantId,
+            currentTenant.GetRequiredId(),
             request.AppId,
             request.UserId,
             ct);

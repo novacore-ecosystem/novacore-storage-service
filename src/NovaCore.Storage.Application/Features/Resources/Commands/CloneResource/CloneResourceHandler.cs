@@ -1,15 +1,17 @@
-﻿using NovaCore.Storage.Application.Abstractions.Messaging;
+﻿using NovaCore.BuildingBlock.MultiTenancy.Context;
+using NovaCore.Storage.Application.Abstractions.Messaging;
 using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
 using NovaCore.Storage.Application.Abstractions.Persistence.Usage;
-using NovaCore.Storage.Application.Abstractions.Security;
 using NovaCore.Storage.Application.Abstractions.Storage;
 using NovaCore.Storage.Application.Common.Permissions;
+using NovaCore.Storage.Application.Common;
 using NovaCore.Storage.Domain.Storage;
 
 namespace NovaCore.Storage.Application.Features.Resources.Commands.CloneResource;
 
 public sealed class CloneResourceHandler(
-    ICallerContext caller,
+    ICurrentTenant currentTenant,
+    ICurrentUserService currentUser,
     IResourceWriteService resourceWriteService,
     IQuotaService quotaService,
     IObjectStorage objectStorage,
@@ -21,10 +23,10 @@ public sealed class CloneResourceHandler(
         CancellationToken ct = default)
     {
         // Tenants
-        var sourceTenantId = caller.TenantId;
+        var sourceTenantId = currentTenant.GetRequiredId();
         var targetTenantId = request.TargetTenantId ?? sourceTenantId;
         var isCrossTenant = targetTenantId != sourceTenantId;
-        if (isCrossTenant && !caller.HasPermission(StoragePermissions.CrossTenant))
+        if (isCrossTenant && !currentUser.GetPermissions().Contains(StoragePermissions.CrossTenant))
             throw new ForbiddenException("Cloning into another tenant needs an explicit grant.");
 
         // Source
@@ -43,7 +45,7 @@ public sealed class CloneResourceHandler(
             .ToArray();
 
         // Capacity of the target
-        var actorId = caller.UserId ?? request.TargetOwnerId;
+        var actorId = currentUser.GetUserId() ?? request.TargetOwnerId;
         var reservation = await quotaService.TryReserveAsync(
             targetTenantId,
             request.TargetAppId,
@@ -111,7 +113,7 @@ public sealed class CloneResourceHandler(
             var delta = new UsageDelta(
                 targetTenantId,
                 request.TargetAppId,
-                caller.UserId,
+                currentUser.GetUserId(),
                 copy.Type,
                 copiedObjects
                     .Where(o => o.ObjectType == StorageObjectType.Original)

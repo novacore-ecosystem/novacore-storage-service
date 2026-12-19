@@ -17,6 +17,8 @@ public static class StoragePermissions
     public const string UsageRead = "storage.usage.read";
     /// <summary>Change quota configuration</summary>
     public const string QuotaManage = "storage.quota.manage";
+    /// <summary>Read resource content on behalf of a backend service</summary>
+    public const string InternalRead = "storage.internal.read";
     /// <summary>Act on resources of other tenants where explicitly allowed</summary>
     public const string CrossTenant = "storage.cross-tenant";
 }

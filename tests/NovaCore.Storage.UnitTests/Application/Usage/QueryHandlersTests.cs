@@ -1,6 +1,6 @@
-﻿using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
+﻿using NovaCore.BuildingBlock.MultiTenancy.Context;
+using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
 using NovaCore.Storage.Application.Abstractions.Persistence.Usage;
-using NovaCore.Storage.Application.Abstractions.Security;
 using NovaCore.Storage.Application.Abstractions.Storage;
 using NovaCore.Storage.Application.Features.Resources.DTOs;
 using NovaCore.Storage.Application.Features.Resources.Queries.GetSignedUrl;
@@ -11,11 +11,11 @@ namespace NovaCore.Storage.UnitTests.Application.Usage;
 
 public class QueryHandlersTests
 {
-    private readonly ICallerContext _caller = Substitute.For<ICallerContext>();
+    private readonly ICurrentTenant _tenant = Substitute.For<ICurrentTenant>();
 
     private readonly Guid _tenantId = Guid.NewGuid();
 
-    public QueryHandlersTests() => _caller.TenantId.Returns(_tenantId);
+    public QueryHandlersTests() => _tenant.Id.Returns(_tenantId);
 
     [Fact]
     public async Task CheckQuota_PassesSizesOnlyAndReturnsPrediction()
@@ -25,7 +25,7 @@ public class QueryHandlersTests
         quota
             .CheckAsync(default, default, default!, default)
             .ReturnsForAnyArgs(expected);
-        var handler = new CheckQuotaHandler(_caller, quota);
+        var handler = new CheckQuotaHandler(_tenant, quota);
 
         var result = await handler.Handle(
             new CheckQuotaQuery(null, [new("a.pdf", 10), new("b.png", 20)]),
@@ -55,7 +55,7 @@ public class QueryHandlersTests
         var now = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
         var time = Substitute.For<TimeProvider>();
         time.GetUtcNow().Returns(now);
-        var handler = new GetSignedUrlHandler(_caller, read, storage, time);
+        var handler = new GetSignedUrlHandler(_tenant, read, storage, time);
 
         var result = await handler.Handle(new GetSignedUrlQuery(resourceId, null, 60), default);
 

@@ -1,11 +1,12 @@
-﻿using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
-using NovaCore.Storage.Application.Abstractions.Security;
+﻿using NovaCore.BuildingBlock.MultiTenancy.Context;
+using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
 using NovaCore.Storage.Application.Abstractions.Storage;
+using NovaCore.Storage.Application.Common;
 
 namespace NovaCore.Storage.Application.Features.Resources.Queries.OpenResourceContent;
 
 public sealed class OpenResourceContentHandler(
-    ICallerContext caller,
+    ICurrentTenant currentTenant,
     IResourceReadService resourceReadService,
     IObjectStorage objectStorage) : IQueryHandler<OpenResourceContentQuery, OpenResourceContentResult>
 {
@@ -14,7 +15,7 @@ public sealed class OpenResourceContentHandler(
         CancellationToken ct = default)
     {
         var item = await resourceReadService.FindObjectAsync(
-            caller.TenantId,
+            currentTenant.GetRequiredId(),
             request.ResourceId,
             request.Variant,
             ct)

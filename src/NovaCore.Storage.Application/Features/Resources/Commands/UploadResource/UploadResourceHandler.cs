@@ -1,10 +1,11 @@
 ﻿using Microsoft.Extensions.Options;
 
+using NovaCore.BuildingBlock.MultiTenancy.Context;
 using NovaCore.Storage.Application.Abstractions.Messaging;
 using NovaCore.Storage.Application.Abstractions.Persistence.Resources;
 using NovaCore.Storage.Application.Abstractions.Persistence.Usage;
-using NovaCore.Storage.Application.Abstractions.Security;
 using NovaCore.Storage.Application.Abstractions.Storage;
+using NovaCore.Storage.Application.Common;
 using NovaCore.Storage.Application.Configuration;
 using NovaCore.Storage.Application.Features.Resources.Common;
 using NovaCore.Storage.Domain.Storage;
@@ -12,7 +13,8 @@ using NovaCore.Storage.Domain.Storage;
 namespace NovaCore.Storage.Application.Features.Resources.Commands.UploadResource;
 
 public sealed class UploadResourceHandler(
-    ICallerContext caller,
+    ICurrentTenant currentTenant,
+    ICurrentUserService currentUser,
     IQuotaService quotaService,
     IResourceWriteService resourceWriteService,
     IObjectStorage objectStorage,
@@ -26,10 +28,10 @@ public sealed class UploadResourceHandler(
         CancellationToken ct = default)
     {
         // Caller
-        var tenantId = caller.TenantId;
-        var ownerId = request.OwnerId ?? caller.UserId
+        var tenantId = currentTenant.GetRequiredId();
+        var ownerId = request.OwnerId ?? currentUser.GetUserId()
             ?? throw new BadRequestException("An owner is required when the caller is not a user.");
-        var actorId = caller.UserId ?? ownerId;
+        var actorId = currentUser.GetUserId() ?? ownerId;
 
         // Content rules
         var mimeType = MimeType.Create(request.MimeType);
@@ -126,7 +128,7 @@ public sealed class UploadResourceHandler(
             var delta = new UsageDelta(
                 tenantId,
                 request.AppId,
-                caller.UserId,
+                currentUser.GetUserId(),
                 request.Type,
                 info.Size,
                 variantObjects.Sum(v => v.Size),
