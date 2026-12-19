@@ -39,6 +39,11 @@
     <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Mongo" Version="0.3.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Web.Swagger" Version="0.2.0" />
     <PackageVersion Include="Carter" Version="9.0.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Caching" Version="0.1.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Caching.InMemory" Version="0.1.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.MultiTenancy" Version="0.3.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.MultiTenancy.Grpc" Version="0.1.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.MultiTenancy.Web" Version="0.2.0" />
     <PackageVersion Include="AWSSDK.S3" Version="3.7.416.12" />
     <PackageVersion Include="SkiaSharp" Version="4.159.0" />
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />

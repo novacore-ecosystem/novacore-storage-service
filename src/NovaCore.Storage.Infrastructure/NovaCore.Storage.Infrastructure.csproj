@@ -13,6 +13,8 @@
     <PackageReference Include="MongoDB.Driver" />
     <PackageReference Include="SkiaSharp" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+    <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy.Grpc" />
+    <PackageReference Include="NovaCore.BuildingBlock.Caching.InMemory" />
   </ItemGroup>
 
 </Project>
