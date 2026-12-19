@@ -5,3 +5,8 @@ global using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
 global using NovaCore.BuildingBlock.Application.Abstractions.Services;
 global using NovaCore.BuildingBlock.Application.Exceptions;
 global using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
+global using NovaCore.Storage.Domain.Entities.Resources;
+global using NovaCore.Storage.Domain.Entities.Storage;
+global using NovaCore.Storage.Domain.Entities.Usage;
+global using NovaCore.Storage.Domain.Enums;
+global using NovaCore.Storage.Domain.ValueObjects;
