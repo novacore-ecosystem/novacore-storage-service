@@ -2,6 +2,9 @@
 
 public interface IObjectStorage
 {
+    /// <summary>Platform behind this implementation</summary>
+    StorageProvider Provider { get; }
+
     /// <summary>
     /// Creates the bucket when it does not exist
     /// </summary>
