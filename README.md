@@ -13,3 +13,6 @@ Settings sections: `ConnectionStrings:DefaultConnection`, `Jwt`, `Minio`, `Mongo
 
 ## API
 Swagger lists every endpoint with its description. Tokens carry `tenant_id` and `permission` claims; backend services also carry `service_name`. The tenant is never read from the request.
+
+## Tasks
+Open and done work is tracked in `Tasks/README.md`.
