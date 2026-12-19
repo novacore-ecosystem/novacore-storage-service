@@ -1,6 +1,6 @@
-﻿namespace NovaCore.Storage.UnitTests.Domain;
+﻿namespace NovaCore.Storage.UnitTests.Domain.Resources;
 
-public class ValueObjectTests
+public class ResourceValueObjectTests
 {
     [Theory]
     [InlineData("a/b.pdf")]
@@ -51,12 +51,5 @@ public class ValueObjectTests
     public void MimeType_RejectsMalformed(string value)
     {
         Should.Throw<Exception>(() => MimeType.Create(value));
-    }
-
-    [Fact]
-    public void TagName_IsLowercasedAndLimited()
-    {
-        TagName.Create(" Urgent ").Value.ShouldBe("urgent");
-        Should.Throw<Exception>(() => TagName.Create(new string('a', 51)));
     }
 }
