@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\NovaCore.Storage.Application\NovaCore.Storage.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" />
+    <PackageReference Include="NovaCore.BuildingBlock.Infrastructure" />
+    <PackageReference Include="NovaCore.BuildingBlock.Messaging.Outbox" />
+    <PackageReference Include="NovaCore.BuildingBlock.Messaging.Mongo" />
+    <PackageReference Include="NovaCore.BuildingBlock.Caching.Redis" />
+    <PackageReference Include="MongoDB.Driver" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+    <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy.Grpc" />
+    <PackageReference Include="NovaCore.BuildingBlock.Caching.InMemory" />
+  </ItemGroup>
+
+</Project>
+
