@@ -1,4 +1,5 @@
 ﻿using NovaCore.BuildingBlock.Persistence.Ef.DbContext;
+using NovaCore.Storage.Persistence.Outbox;
 
 namespace NovaCore.Storage.Persistence.Engine;
 
@@ -16,4 +17,5 @@ public sealed class StorageDbContext(DbContextOptions<StorageDbContext> options)
     public DbSet<ResourceShortcut> ResourceShortcuts { get; set; } = null!;
     public DbSet<UsageReservation> UsageReservations { get; set; } = null!;
     public DbSet<StorageQuotaConfiguration> QuotaConfigurations { get; set; } = null!;
+    public DbSet<OutboxEvent> OutboxEvents { get; set; } = null!;
 }
