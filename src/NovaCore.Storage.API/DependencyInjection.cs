@@ -6,7 +6,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
 using NovaCore.Storage.API.Security;
-using NovaCore.Storage.Application.Abstractions.Security;
+using NovaCore.BuildingBlock.MultiTenancy.Web;
 using NovaCore.BuildingBlock.Web.Audit;
 using NovaCore.BuildingBlock.Web.Cors;
 using NovaCore.BuildingBlock.Web.CurrentUser;
@@ -51,6 +51,7 @@ public static class DependencyInjection
         services
             .AddExceptionHandling()
             .AddCurrentUser()
+            .AddTenantResolution()
             .AddTokenAuthentication(configuration)
             .AddBuildingBlockAuthorization()
             .AddSwaggerDocumentation(SwaggerOptions)
@@ -62,7 +63,6 @@ public static class DependencyInjection
             .AddHealthCheckServices();
 
         services.AddHttpContextAccessor();
-        services.AddScoped<ICallerContext, HttpCallerContext>();
 
         return services;
     }

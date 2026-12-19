@@ -1,4 +1,5 @@
-﻿using NovaCore.BuildingBlock.Web.Cors;
+﻿using NovaCore.BuildingBlock.MultiTenancy.Web;
+using NovaCore.BuildingBlock.Web.Cors;
 using NovaCore.BuildingBlock.Web.ExceptionHandling;
 using NovaCore.BuildingBlock.Web.Middleware;
 using NovaCore.BuildingBlock.Web.Swagger;
@@ -21,6 +22,7 @@ public static class ApplicationPipeline
 
         app.UseAuthentication();
         app.UseMiddleware<RequestContextMiddleware>();
+        app.UseTenantResolution();
         app.UseAuthorization();
         app.MapEndpoints();
 
