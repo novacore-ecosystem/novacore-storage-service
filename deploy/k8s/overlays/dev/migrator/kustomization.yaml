@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: nova-dev
+
+resources:
+  - ../../../base/migrator
+
+components:
+  - ../vault
+
+configMapGenerator:
+  - name: storage-migrator-config
+    behavior: merge
+    literals:
+      - Seeders__permissions__Enabled=true
+      - Seeders__permissions__processors__publishPermissionCatalog__Enabled=true
+
+images:
+  - name: storage-migrator
+    newName: ghcr.io/novacore-ecosystem/storage-migrator
+    newTag: dev

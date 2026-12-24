@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: nova-prod
+
+resources:
+  - ../../../base/migrator
+
+components:
+  - ../vault
+
+# Seeding stays off. For a first install, enable the needed seeders here and remove them afterwards
+images:
+  - name: storage-migrator
+    newName: ghcr.io/novacore-ecosystem/storage-migrator
+    newTag: 0.1.0

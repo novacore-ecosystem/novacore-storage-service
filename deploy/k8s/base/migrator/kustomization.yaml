@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - job.yaml
+
+configMapGenerator:
+  - name: storage-migrator-config
+    literals:
+      - DOTNET_ENVIRONMENT=Production
+      - HOME=/tmp
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: novacore
+    includeTemplates: true

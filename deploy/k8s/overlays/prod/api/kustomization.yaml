@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: nova-prod
+
+resources:
+  - ../../../base/api
+  - ingress.yaml
+
+components:
+  - ../vault
+
+replicas:
+  - name: storage-service
+    count: 2
+
+images:
+  - name: storage-service
+    newName: ghcr.io/novacore-ecosystem/storage-service
+    # Set to the released version; never deploy a moving tag
+    newTag: 0.1.0

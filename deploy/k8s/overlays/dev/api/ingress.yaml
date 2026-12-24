@@ -1,0 +1,31 @@
+# Only the REST routes are public; health and Swagger stay inside the cluster
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: storage-service
+  annotations:
+    # Uploads carry one file plus its form fields
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: ["storage.dev.example.com"]
+      secretName: storage-service-tls
+  rules:
+    - host: storage.dev.example.com
+      http:
+        paths:
+          - path: /storage
+            pathType: Prefix
+            backend:
+              service:
+                name: storage-service
+                port:
+                  name: http
+          - path: /admin
+            pathType: Prefix
+            backend:
+              service:
+                name: storage-service
+                port:
+                  name: http
