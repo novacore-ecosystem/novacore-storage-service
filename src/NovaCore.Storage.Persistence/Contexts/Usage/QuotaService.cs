@@ -103,7 +103,7 @@ public sealed class QuotaService(
         Guid reservationId,
         CancellationToken ct)
     {
-        var reservation = await context.UsageReservations.FirstOrDefaultAsync(
+        var reservation = await context.UsageReservations.IgnoreQueryFilters().FirstOrDefaultAsync(
             x => x.TenantId == tenantId && x.Id == reservationId,
             ct)
             ?? throw new NotFoundException(nameof(UsageReservation), reservationId);
@@ -125,7 +125,7 @@ public sealed class QuotaService(
             ct);
         if (appId is null) return tenantEvaluation;
 
-        var hasAppLimit = await context.QuotaConfigurations.AnyAsync(
+        var hasAppLimit = await context.QuotaConfigurations.IgnoreQueryFilters().AnyAsync(
             x => x.TenantId == tenantId && x.AppId == appId,
             ct);
         if (!hasAppLimit) return tenantEvaluation;
@@ -146,6 +146,7 @@ public sealed class QuotaService(
         CancellationToken ct)
     {
         var configuration = await context.QuotaConfigurations
+            .IgnoreQueryFilters()
             .AsNoTracking()
             .FirstOrDefaultAsync(
                 x => x.TenantId == tenantId && x.AppId == appId,
@@ -158,14 +159,16 @@ public sealed class QuotaService(
 
         var now = timeProvider.GetUtcNow().UtcDateTime;
         var objects = context.StorageObjects
+            .IgnoreQueryFilters()
             .Where(x => x.TenantId == tenantId && x.Status == StorageObjectStatus.Stored);
         var reservations = context.UsageReservations
+            .IgnoreQueryFilters()
             .Where(x => x.TenantId == tenantId
                 && x.Status == ReservationStatus.Reserved
                 && x.ExpiresAt > now);
         if (appId is not null)
         {
-            objects = objects.Where(x => context.Resources.Any(r => r.Id == x.ResourceId && r.AppId == appId));
+            objects = objects.Where(x => context.Resources.IgnoreQueryFilters().Any(r => r.Id == x.ResourceId && r.AppId == appId));
             reservations = reservations.Where(x => x.AppId == appId);
         }
 

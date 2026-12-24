@@ -19,15 +19,17 @@ public sealed class QuotaConfigurationService(
         CancellationToken ct = default)
     {
         var configuration = await context.QuotaConfigurations
+            .IgnoreQueryFilters()
             .AsNoTracking()
             .FirstOrDefaultAsync(
                 x => x.TenantId == tenantId && x.AppId == appId,
                 ct);
 
         var objects = context.StorageObjects
+            .IgnoreQueryFilters()
             .Where(x => x.TenantId == tenantId && x.Status == StorageObjectStatus.Stored);
         if (appId is not null)
-            objects = objects.Where(x => context.Resources.Any(r => r.Id == x.ResourceId && r.AppId == appId));
+            objects = objects.Where(x => context.Resources.IgnoreQueryFilters().Any(r => r.Id == x.ResourceId && r.AppId == appId));
         var used = await objects.SumAsync(x => (long?)x.Size, ct) ?? 0;
 
         return new QuotaConfigurationDto(
@@ -53,7 +55,7 @@ public sealed class QuotaConfigurationService(
             $"SELECT pg_advisory_xact_lock(hashtextextended({tenantId.ToString()}, 0))",
             ct);
 
-        var configuration = await context.QuotaConfigurations.FirstOrDefaultAsync(
+        var configuration = await context.QuotaConfigurations.IgnoreQueryFilters().FirstOrDefaultAsync(
             x => x.TenantId == tenantId && x.AppId == appId,
             ct);
         if (configuration is null)
@@ -82,6 +84,7 @@ public sealed class QuotaConfigurationService(
         CancellationToken ct = default)
     {
         await context.QuotaConfigurations
+            .IgnoreQueryFilters()
             .Where(x => x.TenantId == tenantId && x.AppId == appId)
             .ExecuteDeleteAsync(ct);
     }
@@ -91,16 +94,19 @@ public sealed class QuotaConfigurationService(
         var now = timeProvider.GetUtcNow().UtcDateTime;
 
         var configurations = await context.QuotaConfigurations
+            .IgnoreQueryFilters()
             .AsNoTracking()
             .Where(x => x.AppId == null)
             .ToDictionaryAsync(x => x.TenantId, ct);
         var used = await context.StorageObjects
+            .IgnoreQueryFilters()
             .AsNoTracking()
             .Where(x => x.Status == StorageObjectStatus.Stored)
             .GroupBy(x => x.TenantId)
             .Select(g => new { TenantId = g.Key, Bytes = g.Sum(x => x.Size) })
             .ToDictionaryAsync(x => x.TenantId, x => x.Bytes, ct);
         var reserved = await context.UsageReservations
+            .IgnoreQueryFilters()
             .AsNoTracking()
             .Where(x => x.Status == ReservationStatus.Reserved && x.ExpiresAt > now)
             .SumAsync(x => (long?)x.Bytes, ct) ?? 0;
