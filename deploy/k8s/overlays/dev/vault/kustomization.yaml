@@ -1,0 +1,10 @@
+# Where this environment reads its secrets; shared by the API and the migrator
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+configMapGenerator:
+  - name: storage-service-vault
+    literals:
+      - Vault__Address=http://vault.vault.svc.cluster.local:8200
+      - Vault__Paths__0=nova-core/dev/backend/common
+      - Vault__Paths__1=nova-core/dev/backend/storage-service
