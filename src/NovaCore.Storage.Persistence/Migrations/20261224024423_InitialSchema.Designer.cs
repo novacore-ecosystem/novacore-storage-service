@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace NovaCore.Storage.Persistence.Migrations
 {
     [DbContext(typeof(StorageDbContext))]
-    [Migration("20261219055536_AddOutbox")]
-    partial class AddOutbox
+    [Migration("20261224024423_InitialSchema")]
+    partial class InitialSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace NovaCore.Storage.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Folders.Folder", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Folders.Folder", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -97,7 +97,7 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("folders", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Folders.FolderResource", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Folders.FolderResource", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -150,7 +150,7 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("folder_resources", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Library.FolderTag", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Library.FolderTag", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -199,7 +199,7 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("folder_tags", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Library.ResourceShortcut", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Library.ResourceShortcut", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -259,7 +259,7 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("resource_shortcuts", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Library.ResourceTag", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Library.ResourceTag", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -308,7 +308,7 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("resource_tags", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Library.Tag", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Library.Tag", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -358,7 +358,7 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("tags", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Resources.Resource", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Resources.Resource", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -462,7 +462,7 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("resources", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Resources.ResourceVersion", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Resources.ResourceVersion", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -527,7 +527,7 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("resource_versions", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Storage.StorageObject", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Storage.StorageObject", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -628,7 +628,7 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("storage_objects", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Usage.StorageQuotaConfiguration", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Usage.StorageQuotaConfiguration", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -680,7 +680,7 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("storage_quota_configurations", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Usage.UsageReservation", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Usage.UsageReservation", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -809,25 +809,25 @@ namespace NovaCore.Storage.Persistence.Migrations
                     b.ToTable("outbox_events", (string)null);
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Folders.Folder", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Folders.Folder", b =>
                 {
-                    b.HasOne("NovaCore.Storage.Domain.Entities.Folders.Folder", null)
+                    b.HasOne("NovaCore.Storage.Domain.Folders.Folder", null)
                         .WithMany()
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_folders_folders_parent_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Folders.FolderResource", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Folders.FolderResource", b =>
                 {
-                    b.HasOne("NovaCore.Storage.Domain.Entities.Folders.Folder", null)
+                    b.HasOne("NovaCore.Storage.Domain.Folders.Folder", null)
                         .WithMany()
                         .HasForeignKey("FolderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_folder_resources_folders_folder_id");
 
-                    b.HasOne("NovaCore.Storage.Domain.Entities.Resources.Resource", null)
+                    b.HasOne("NovaCore.Storage.Domain.Resources.Resource", null)
                         .WithMany()
                         .HasForeignKey("ResourceId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -835,16 +835,16 @@ namespace NovaCore.Storage.Persistence.Migrations
                         .HasConstraintName("fk_folder_resources_resources_resource_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Library.FolderTag", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Library.FolderTag", b =>
                 {
-                    b.HasOne("NovaCore.Storage.Domain.Entities.Folders.Folder", null)
+                    b.HasOne("NovaCore.Storage.Domain.Folders.Folder", null)
                         .WithMany()
                         .HasForeignKey("FolderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_folder_tags_folders_folder_id");
 
-                    b.HasOne("NovaCore.Storage.Domain.Entities.Library.Tag", null)
+                    b.HasOne("NovaCore.Storage.Domain.Library.Tag", null)
                         .WithMany()
                         .HasForeignKey("TagId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -852,9 +852,9 @@ namespace NovaCore.Storage.Persistence.Migrations
                         .HasConstraintName("fk_folder_tags_tags_tag_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Library.ResourceShortcut", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Library.ResourceShortcut", b =>
                 {
-                    b.HasOne("NovaCore.Storage.Domain.Entities.Resources.Resource", null)
+                    b.HasOne("NovaCore.Storage.Domain.Resources.Resource", null)
                         .WithMany()
                         .HasForeignKey("ResourceId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -862,16 +862,16 @@ namespace NovaCore.Storage.Persistence.Migrations
                         .HasConstraintName("fk_resource_shortcuts_resources_resource_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Library.ResourceTag", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Library.ResourceTag", b =>
                 {
-                    b.HasOne("NovaCore.Storage.Domain.Entities.Resources.Resource", null)
+                    b.HasOne("NovaCore.Storage.Domain.Resources.Resource", null)
                         .WithMany()
                         .HasForeignKey("ResourceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_resource_tags_resources_resource_id");
 
-                    b.HasOne("NovaCore.Storage.Domain.Entities.Library.Tag", null)
+                    b.HasOne("NovaCore.Storage.Domain.Library.Tag", null)
                         .WithMany()
                         .HasForeignKey("TagId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -879,9 +879,9 @@ namespace NovaCore.Storage.Persistence.Migrations
                         .HasConstraintName("fk_resource_tags_tags_tag_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Resources.ResourceVersion", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Resources.ResourceVersion", b =>
                 {
-                    b.HasOne("NovaCore.Storage.Domain.Entities.Resources.Resource", null)
+                    b.HasOne("NovaCore.Storage.Domain.Resources.Resource", null)
                         .WithMany()
                         .HasForeignKey("ResourceId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -889,9 +889,9 @@ namespace NovaCore.Storage.Persistence.Migrations
                         .HasConstraintName("fk_resource_versions_resources_resource_id");
                 });
 
-            modelBuilder.Entity("NovaCore.Storage.Domain.Entities.Storage.StorageObject", b =>
+            modelBuilder.Entity("NovaCore.Storage.Domain.Storage.StorageObject", b =>
                 {
-                    b.HasOne("NovaCore.Storage.Domain.Entities.Resources.Resource", null)
+                    b.HasOne("NovaCore.Storage.Domain.Resources.Resource", null)
                         .WithMany()
                         .HasForeignKey("ResourceId")
                         .OnDelete(DeleteBehavior.Cascade)
