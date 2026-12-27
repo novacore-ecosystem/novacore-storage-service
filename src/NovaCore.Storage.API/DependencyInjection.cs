@@ -7,6 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 
 using NovaCore.Storage.API.Security;
 using NovaCore.BuildingBlock.MultiTenancy.Web;
+using NovaCore.BuildingBlock.MultiTenancy.Web.Configuration;
 using NovaCore.BuildingBlock.Web.Audit;
 using NovaCore.BuildingBlock.Web.Cors;
 using NovaCore.BuildingBlock.Web.CurrentUser;
@@ -48,10 +49,14 @@ public static class DependencyInjection
         services.ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(
             new JsonStringEnumConverter(allowIntegerValues: false)));
 
+        // Platform endpoints name the tenant themselves, so their callers carry none
+        var tenantResolution = new TenantResolutionOptions();
+        tenantResolution.SkipPaths.Add("/admin");
+
         services
             .AddExceptionHandling()
             .AddCurrentUser()
-            .AddTenantResolution()
+            .AddTenantResolution(tenantResolution)
             .AddTokenAuthentication(configuration)
             .AddBuildingBlockAuthorization()
             .AddSwaggerDocumentation(SwaggerOptions)
