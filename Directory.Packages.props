@@ -37,7 +37,7 @@
     <PackageVersion Include="NovaCore.BuildingBlock.Observability.Logging.Seq" Version="0.1.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Persistence.Ef.PostgreSql" Version="0.1.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Outbox" Version="0.2.0" />
-    <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Mongo" Version="0.3.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Mongo" Version="0.4.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Web.Swagger" Version="0.2.0" />
     <PackageVersion Include="Carter" Version="9.0.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Caching" Version="0.1.0" />
