@@ -36,6 +36,28 @@ public sealed class QuotaService(
         IReadOnlyCollection<long> fileSizes,
         CancellationToken ct = default)
     {
+        // A user transaction must run inside the retry strategy of the provider
+        var strategy = context.Database.CreateExecutionStrategy();
+        var result = await strategy.ExecuteAsync(
+            token => ReserveAsync(
+                tenantId,
+                appId,
+                userId,
+                fileSizes,
+                token),
+            ct);
+
+        return result;
+    }
+
+    private async Task<QuotaReservationResult> ReserveAsync(
+        Guid tenantId,
+        Guid? appId,
+        Guid userId,
+        IReadOnlyCollection<long> fileSizes,
+        CancellationToken ct)
+    {
+        context.ChangeTracker.Clear();
         await using var transaction = await context.Database.BeginTransactionAsync(ct);
 
         // One tenant at a time, so two uploads cannot both pass the same check

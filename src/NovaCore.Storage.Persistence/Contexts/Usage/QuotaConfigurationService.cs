@@ -48,6 +48,26 @@ public sealed class QuotaConfigurationService(
         long? maxFileSizeBytes,
         CancellationToken ct = default)
     {
+        // A user transaction must run inside the retry strategy of the provider
+        var strategy = context.Database.CreateExecutionStrategy();
+        await strategy.ExecuteAsync(
+            token => ApplyLimitsAsync(
+                tenantId,
+                appId,
+                quotaBytes,
+                maxFileSizeBytes,
+                token),
+            ct);
+    }
+
+    private async Task ApplyLimitsAsync(
+        Guid tenantId,
+        Guid? appId,
+        long? quotaBytes,
+        long? maxFileSizeBytes,
+        CancellationToken ct)
+    {
+        context.ChangeTracker.Clear();
         await using var transaction = await context.Database.BeginTransactionAsync(ct);
 
         // Same lock as the upload reservation, so a limit never changes in the middle of a check
