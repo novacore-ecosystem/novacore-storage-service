@@ -12,7 +12,9 @@ public sealed class ResetTenantQuotaHandler(
         ResetTenantQuotaCommand request,
         CancellationToken ct = default)
     {
-        var canCrossTenants = currentUser.GetPermissions().Contains(StoragePermissions.CrossTenant);
+        var canCrossTenants = PermissionExpression.IsGranted(
+            currentUser.GetPermissions(),
+            StoragePermissions.CrossTenant);
         if (!canCrossTenants)
             throw new ForbiddenException("Resetting the limits of a tenant needs an explicit grant.");
 

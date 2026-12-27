@@ -13,7 +13,9 @@ public sealed class GetStoragePlatformOverviewHandler(
         GetStoragePlatformOverviewQuery request,
         CancellationToken ct = default)
     {
-        var canCrossTenants = currentUser.GetPermissions().Contains(StoragePermissions.CrossTenant);
+        var canCrossTenants = PermissionExpression.IsGranted(
+            currentUser.GetPermissions(),
+            StoragePermissions.CrossTenant);
         if (!canCrossTenants)
             throw new ForbiddenException("Reading the storage of every tenant needs an explicit grant.");
 

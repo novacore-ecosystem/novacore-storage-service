@@ -26,7 +26,10 @@ public sealed class CloneResourceHandler(
         var sourceTenantId = currentTenant.GetRequiredId();
         var targetTenantId = request.TargetTenantId ?? sourceTenantId;
         var isCrossTenant = targetTenantId != sourceTenantId;
-        if (isCrossTenant && !currentUser.GetPermissions().Contains(StoragePermissions.CrossTenant))
+        var canCrossTenants = PermissionExpression.IsGranted(
+            currentUser.GetPermissions(),
+            StoragePermissions.CrossTenant);
+        if (isCrossTenant && !canCrossTenants)
             throw new ForbiddenException("Cloning into another tenant needs an explicit grant.");
 
         // Source

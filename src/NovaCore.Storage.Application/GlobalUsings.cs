@@ -1,4 +1,5 @@
 ﻿global using FluentValidation;
+global using NovaCore.BuildingBlock.Application.Abstractions.Authorization;
 global using NovaCore.BuildingBlock.Application.Abstractions.CQRS;
 global using NovaCore.BuildingBlock.Application.Abstractions.Common;
 global using NovaCore.BuildingBlock.Application.Abstractions.Persistence;
